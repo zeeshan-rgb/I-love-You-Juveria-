@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>love</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#fdf2f2;
+  background:url("background.png") center/cover no-repeat;
+  overflow:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,0.4);
+  backdrop-filter:blur(3px);
+  z-index:-1;
+}
+
+.container{
+  text-align:center;
+  width:100%;
+  max-width:420px;
+  padding:20px;
+  z-index: 10;
+}
+
+.hidden { display: none !important; }
+
+img{
+  max-width:240px;
+  margin-bottom:18px;
+  border-radius: 20px;
+}
+
+h1{
+  font-size:26px;
+  color:#222;
+  min-height:36px;
+  margin-bottom:25px;
+}
+
+/* 🔹 ADJUSTED BUTTON AREA */
+.btn-wrapper {
+  position: relative;
+  height: 120px; /* Space to prevent overlap */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+button{
+  padding:12px 32px;
+  border:none;
+  border-radius:999px;
+  font-size:18px;
+  font-weight: 600;
+  cursor:pointer;
+  transition: transform 0.2s ease;
+}
+
+.yes{
+  background:#ff9aa2;
+  color:#fff;
+  box-shadow:0 8px 20px rgba(255,154,162,.45);
+  z-index: 5;
+}
+
+.no{
+  background:#ff6f91;
+  color:#fff;
+  position: relative; /* Starts relative, jumps to absolute on move */
+  z-index: 4;
+}
+
+/* FINAL MESSAGE BOX */
+.message-box{
+  background:rgba(255,255,255,0.9);
+  padding:18px 28px;
+  border-radius:20px;
+  display:inline-block;
+  font-size:24px;
+  font-weight:600;
+  color:#d63384;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  animation:pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes pop{
+  from{ opacity:0; transform: scale(0.5); }
+  to{ opacity:1; transform: scale(1); }
+}
+
+/* HEART ANIMATION */
+.heart {
+  position: fixed;
+  bottom: -10%;
+  font-size: 24px;
+  user-select: none;
+  pointer-events: none;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="page1">
+  <img src="rabbits.gif">
+  <h1 id="typing"></h1>
+  <div class="btn-wrapper">
+    <button class="yes" onclick="goNext()">Yes</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+  </div>
+</div>
+
+<div class="container hidden" id="page3">
+  <img src="cat-farsi-hug.gif">
+  <br>
+  <div class="message-box">I knew you’d say yes! ❤️😍</div>
+  <div class="message-box">Thank You for Forgiving me Juveria ✨✨</div>
+</div>
+
+<script>
+/* Typing effect */
+const text = "Do you love me 🥺❓";
+let i = 0;
+const typing = document.getElementById("typing");
+
+function typeEffect() {
+  if (i < text.length) {
+    typing.textContent += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 90);
+  }
+}
+typeEffect();
+
+function goNext() {
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page3").classList.remove("hidden");
+  startHearts();
+}
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.innerHTML = ["❤️", "💖", "💝", "💕"][Math.floor(Math.random() * 4)];
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 5000);
+  }, 250);
+}
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  
+  // Switch to absolute positioning only when the user interacts
+  btn.style.position = "fixed";
+  
+  const padding = 60;
+  const maxX = window.innerWidth - btn.offsetWidth - padding;
+  const maxY = window.innerHeight - btn.offsetHeight - padding;
+  
+  const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+  const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+  btn.style.left = randomX + "px";
+  btn.style.top = randomY + "px";
+}
+</script>
+
+</body>
+</html>
